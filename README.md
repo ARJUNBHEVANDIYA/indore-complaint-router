@@ -16,5 +16,7 @@ MLflow UI: mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
 4. Try a differently worded sentence to check it learned more than that one line.
 
 ## Notes
-- Retraining goes live immediately. For real use, add an accuracy gate, rollback and login.
+- Retraining is blocked if test accuracy drops sharply. For real use, add rollback and login.
+- Set `DATABASE_URL` (Postgres) to keep data permanently. On Vercel: Storage, add Neon, connect it to this project, redeploy. Without it, SQLite is used.
+- MLflow tracking runs locally only.
 - Seed data is small and made up. Department mapping is illustrative; verify before real use.
