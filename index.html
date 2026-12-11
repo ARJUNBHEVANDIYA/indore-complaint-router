@@ -14,6 +14,7 @@ button.main{background:var(--go);color:#fff}
 </style></head><body><main>
 <h1>Indore Complaint Router</h1>
 <p id="ver">Loading model…</p>
+<p id="warn" class="ticket low" hidden>Demo storage: tickets and corrections can be lost at any time. Connect a database to keep them.</p>
 <textarea id="text" rows="3" maxlength="500" aria-label="Complaint" placeholder="Describe the problem, in English or Hinglish"></textarea>
 <button class="main" id="send">Route complaint</button>
 <div id="result" aria-live="polite"></div>
@@ -25,7 +26,7 @@ const $=id=>document.getElementById(id);let depts={};
 const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
 async function api(url,body){
   const r=await fetch(url,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-  if(!r.ok)throw new Error('Request failed ('+r.status+'). Use at least 3 characters and check the server log.');
+  if(!r.ok){const d=(await r.json().catch(()=>({}))).detail;throw new Error(typeof d==='string'?d:r.status===422?'Please enter 3 to 500 characters.':'Something went wrong ('+r.status+'). Try again.')}
   return r.json();
 }
 function ticket(id,title,note,low){
@@ -33,23 +34,27 @@ function ticket(id,title,note,low){
   box.append(el('strong',title),el('div',note),el('div','Correct department:'));
   for(const [key,name] of Object.entries(depts)){
     const b=el('button',name);
-    b.onclick=async()=>{try{await api(`/tickets/${id}/correct`,{label:key});box.replaceChildren(el('div','Correction saved: '+name+'. Retrain to apply it.'));refresh()}catch(e){$('msg').textContent=e.message}};
+    b.onclick=async()=>{try{await api(`/tickets/${id}/correct`,{label:key});box.replaceChildren(el('div','Correction saved: '+name+'. Retrain to apply it.'));refresh()}catch(e){alertIn(box,e.message)}};
     box.append(b);
   }
   return box;
 }
+function alertIn(box,m){let p=box.querySelector('.err');if(!p){p=el('div','','err');box.append(p)}p.textContent=m}
 async function refresh(){
   const s=await api('/state');depts=s.departments;
-  $('ver').textContent='Live model: version '+s.version;
+  $('ver').textContent=`Live model: version ${s.version} · ${s.total} complaints · ${s.corrected} corrected`;
+  $('warn').hidden=s.permanent;
   $('queue').replaceChildren(...s.queue.map(t=>ticket(t.id,t.text,`Guess: ${depts[t.predicted]}, ${Math.round(t.confidence*100)}% confident`,true)));
   if(!s.queue.length)$('queue').textContent='Nothing waiting for review.';
 }
 $('send').onclick=async()=>{
+  $('send').disabled=true;$('result').textContent='Routing…';
   try{
     const p=await api('/predict',{text:$('text').value});
     $('result').replaceChildren(ticket(p.id,(p.needs_review?'Held for review. Best guess: ':'Sent to ')+p.department,`${Math.round(p.confidence*100)}% confident, model version ${p.version}`,p.needs_review));
-    refresh();
+    await refresh();
   }catch(e){$('result').textContent=e.message}
+  $('send').disabled=false;
 };
 $('train').onclick=async()=>{
   $('train').disabled=true;$('msg').textContent='Training…';
@@ -57,5 +62,5 @@ $('train').onclick=async()=>{
   catch(e){$('msg').textContent=e.message}
   $('train').disabled=false;
 };
-refresh();
+refresh().catch(()=>{$('ver').textContent='Could not reach the server. Reload the page.'});
 </script></body></html>
