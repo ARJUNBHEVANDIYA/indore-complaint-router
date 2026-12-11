@@ -1,123 +1,61 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Indore Complaint Router</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Indore Complaint Router</title>
 <style>
-:root{--ink:#17231f;--muted:#68756f;--line:#e3e9e5;--paper:#f5f7f3;--green:#176b4b;--lime:#d8f36a;--orange:#f4a261;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
-header{background:#103f32;color:white;padding:24px max(5vw,22px) 58px;position:relative;overflow:hidden}
-header:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff25;border-radius:50%;right:8%;top:-205px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}
-.nav{display:flex;justify-content:space-between;align-items:center;max-width:1160px;margin:auto;position:relative;z-index:1}
-.brand{font-family:Manrope;font-weight:800;letter-spacing:-.5px;font-size:18px}.pill{border:1px solid #ffffff55;border-radius:30px;padding:7px 12px;font-size:12px;color:#e0eee7}
-.hero{max-width:1160px;margin:48px auto 0;position:relative;z-index:1}.eyebrow{color:var(--lime);font-size:12px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase}
-h1{font:800 clamp(34px,5vw,58px)/1.04 Manrope;letter-spacing:-2px;max-width:720px;margin:14px 0}
-.hero p{color:#c6d8d0;max-width:610px;line-height:1.65;font-size:15px}
-main{max-width:1160px;margin:-26px auto 70px;padding:0 22px;position:relative}
-.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:18px}
-.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 28px #153b2910}
-.panel h2{font:700 18px Manrope;margin:0 0 6px}.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 20px}
-label{display:block;font-size:12px;font-weight:700;margin:15px 0 8px;color:#35463e}
-textarea{width:100%;min-height:125px;border:1px solid #d9e2dc;border-radius:12px;padding:14px;font:14px/1.6 "DM Sans";resize:vertical;outline:none}
-textarea:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #176b4b18}
-button{border:0;border-radius:10px;padding:12px 17px;background:var(--green);color:white;font-weight:700;font-family:inherit;cursor:pointer}
-button:hover{filter:brightness(1.08)}button:disabled{opacity:.55;cursor:wait}
-.secondary{background:#edf4ef;color:var(--green)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.result{display:none;margin-top:18px;border:1px solid var(--line);border-radius:13px;padding:17px;background:#fbfcfa}
-.result.show{display:block}.result-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
-.category{font:700 20px Manrope;text-transform:capitalize}.ticket{font-size:11px;color:var(--muted)}
-.meter{height:8px;background:#edf0ed;border-radius:8px;margin:10px 0;overflow:hidden}.meter span{display:block;height:100%;background:var(--green);width:0}
-.small{font-size:12px;color:var(--muted)}.notice{font-size:12px;line-height:1.5;color:#80501d;background:#fff5e9;border:1px solid #f7dfc3;padding:11px;border-radius:10px;margin-top:12px}
-select{border:1px solid #d9e2dc;border-radius:10px;padding:11px;background:white;font:14px "DM Sans";width:100%}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0}
-.stat{background:#f4f7f3;border-radius:12px;padding:14px}.stat strong{font:700 23px Manrope;display:block}.stat span{font-size:11px;color:var(--muted)}
-.dept-list{display:grid;gap:9px}.dept{display:flex;align-items:center;gap:10px;font-size:12px;color:#43534b}.dot{width:9px;height:9px;border-radius:50%;background:var(--green)}.dept:nth-child(2) .dot{background:#df9954}.dept:nth-child(3) .dot{background:#7a91c9}.dept:nth-child(4) .dot{background:#9b82b8}
-.workflow{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step{padding:17px;border:1px solid var(--line);border-radius:13px;background:#fff}.step b{font:700 13px Manrope}.step p{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:0}
-footer{max-width:1160px;margin:0 auto;padding:0 22px 35px;color:#849089;font-size:11px;line-height:1.6}
-.toast{font-size:12px;color:var(--green);margin-top:10px;min-height:18px}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.hero{margin-top:38px}.workflow{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<header><div class="nav"><div class="brand">◈ INDORE / CIVIC TECH</div><div class="pill">MLops demonstration · v1.0</div></div>
-<div class="hero"><div class="eyebrow">A smarter civic feedback loop</div><h1>Every complaint.<br>To the right team.</h1><p>Indore Complaint Router uses a text classifier to suggest the right civic department, flags uncertain cases for human review, and learns from corrections.</p></div></header>
-<main>
-<div class="grid">
-<section class="panel">
-<h2>Classify a complaint</h2><p class="sub">Describe the issue in your own words. Try Hindi, English, or a new phrasing.</p>
-<label for="complaint">COMPLAINT DESCRIPTION</label>
-<textarea id="complaint" placeholder="Example: Paani ki supply kal se band hai, please resolve..."></textarea>
-<div class="row" style="margin-top:12px"><button id="classify">Classify complaint ↗</button><button class="secondary" id="example">Use example</button></div>
-<div class="result" id="result">
- <div class="result-top"><div><div class="small">PREDICTED CATEGORY</div><div class="category" id="category">—</div></div><div class="ticket" id="ticket"></div></div>
- <p class="small" id="department"></p><div class="row" style="justify-content:space-between"><span class="small">Model confidence</span><b id="confidence">—</b></div><div class="meter"><span id="meter"></span></div>
- <div class="notice" id="warning" style="display:none"></div>
- <div id="correction" style="display:none">
-  <label for="correctLabel">CORRECT CATEGORY</label>
-  <select id="correctLabel"><option value="water">Water supply</option><option value="roads">Roads</option><option value="garbage">Garbage</option><option value="power">Electricity / power</option></select>
-  <div class="row" style="margin-top:10px"><button class="secondary" id="saveCorrection">Save correction</button></div>
- </div>
- <div class="small" id="resultMessage" style="margin-top:12px"></div>
-</div>
-<div class="toast" id="toast"></div>
-</section>
-<aside class="panel">
-<h2>Model operations</h2><p class="sub">A compact view of the feedback and training pipeline.</p>
-<div class="stats"><div class="stat"><strong id="corrections">0</strong><span>Human corrections</span></div><div class="stat"><strong id="version">—</strong><span>Model version</span></div></div>
-<div class="dept-list">
-<div class="dept"><i class="dot"></i>Water supply</div><div class="dept"><i class="dot"></i>Roads & engineering</div><div class="dept"><i class="dot"></i>Garbage / solid waste</div><div class="dept"><i class="dot"></i>Electricity / power</div>
-</div>
-<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
-<label>RETRAIN MODEL</label><p class="small">Train a new model version using the seed dataset plus saved human corrections. MLflow records run parameters and evaluation metrics.</p>
-<button id="retrain" style="width:100%">↻ Retrain model</button>
-<div class="toast" id="trainToast"></div>
-</aside>
-</div>
-<div class="workflow">
-<div class="step"><b>01 · Predict</b><p>TF-IDF features and Logistic Regression classify water, roads, garbage, or power complaints.</p></div>
-<div class="step"><b>02 · Review</b><p>Predictions below the confidence threshold are held for human review instead of being treated as final.</p></div>
-<div class="step"><b>03 · Learn</b><p>Corrections become labelled examples. Retraining creates a new model artifact and an MLflow run.</p></div>
-</div>
-</main>
-<footer>Prototype only. This is not an official Indore Municipal Corporation service and does not submit, register, or track real civic complaints. Do not enter personal or sensitive information. For actual civic assistance, use official government channels.</footer>
-<script>
-let latestText = "";
-const $ = id => document.getElementById(id);
-async function api(path, body) {
- const r = await fetch(path, {method: body ? "POST":"GET", headers:{"Content-Type":"application/json"}, body:body?JSON.stringify(body):undefined});
- const data = await r.json(); if(!r.ok) throw new Error(data.detail || "Request failed"); return data;
+:root{--bg:#eef4f1;--card:#fff;--ink:#12332c;--line:#b9cfc7;--go:#08705a;--warn:#f2b705;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1f1b;--card:#15302a;--ink:#e4f1ec;--line:#31564c;--go:#2a9d7f}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:20px}
+h1{font-size:1.8rem;line-height:1.2;border-bottom:6px solid var(--warn);padding-bottom:10px}
+textarea{box-sizing:border-box;width:100%;padding:12px;font:inherit;background:var(--card);color:inherit;border:2px solid var(--line);border-radius:6px}
+button{font:inherit;padding:8px 14px;margin:4px 6px 4px 0;border:2px solid var(--go);border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+button.main{background:var(--go);color:#fff}
+.ticket{background:var(--card);border-left:8px solid var(--go);padding:12px;margin:12px 0}
+.ticket.low{border-color:var(--warn)}
+</style></head><body><main>
+<h1>Indore Complaint Router</h1>
+<p id="ver">Loading model…</p>
+<textarea id="text" rows="3" maxlength="500" aria-label="Complaint" placeholder="Describe the problem, in English or Hinglish"></textarea>
+<button class="main" id="send">Route complaint</button>
+<div id="result" aria-live="polite"></div>
+<h2>Review queue</h2><div id="queue"></div>
+<h2>Retrain</h2><p>Uses every correction you have saved.</p>
+<button class="main" id="train">Retrain model</button><p id="msg" aria-live="polite"></p>
+</main><script>
+const $=id=>document.getElementById(id);let depts={};
+const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
+async function api(url,body){
+  const r=await fetch(url,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error('Request failed ('+r.status+'). Use at least 3 characters and check the server log.');
+  return r.json();
 }
-async function refreshStats(){
- try {const s=await api("/api/stats");$("corrections").textContent=s.correction_count;$("version").textContent=s.model_version;}
- catch(e){$("toast").textContent=e.message;}
+function ticket(id,title,note,low){
+  const box=el('div','','ticket'+(low?' low':''));
+  box.append(el('strong',title),el('div',note),el('div','Correct department:'));
+  for(const [key,name] of Object.entries(depts)){
+    const b=el('button',name);
+    b.onclick=async()=>{try{await api(`/tickets/${id}/correct`,{label:key});box.replaceChildren(el('div','Correction saved: '+name+'. Retrain to apply it.'));refresh()}catch(e){$('msg').textContent=e.message}};
+    box.append(b);
+  }
+  return box;
 }
-$("example").onclick=()=>{$("complaint").value="Paani ki line mein leak hai aur gali mein paani bhar raha hai";};
-$("classify").onclick=async()=>{
- const text=$("complaint").value.trim(); if(text.length<5){$("toast").textContent="Enter a little more detail (at least 5 characters).";return;}
- $("classify").disabled=true;$("toast").textContent="Classifying…";
- try{
-  const d=await api("/api/classify",{text});latestText=d.text;
-  $("category").textContent=d.category;$("ticket").textContent=d.ticket_id;
-  $("department").textContent=d.department;$("confidence").textContent=d.confidence_percent+"%";
-  $("meter").style.width=d.confidence_percent+"%";
-  $("warning").style.display=d.needs_review?"block":"none";$("warning").textContent=d.message;
-  $("resultMessage").textContent=d.needs_review?"Please select the correct category and save it to the review dataset.":d.message;
-  $("correction").style.display="block";
-  $("correctLabel").value=d.category;
-  $("result").classList.add("show");$("toast").textContent="";
- }catch(e){$("toast").textContent=e.message;}finally{$("classify").disabled=false;}
+async function refresh(){
+  const s=await api('/state');depts=s.departments;
+  $('ver').textContent='Live model: version '+s.version;
+  $('queue').replaceChildren(...s.queue.map(t=>ticket(t.id,t.text,`Guess: ${depts[t.predicted]}, ${Math.round(t.confidence*100)}% confident`,true)));
+  if(!s.queue.length)$('queue').textContent='Nothing waiting for review.';
+}
+$('send').onclick=async()=>{
+  try{
+    const p=await api('/predict',{text:$('text').value});
+    $('result').replaceChildren(ticket(p.id,(p.needs_review?'Held for review. Best guess: ':'Sent to ')+p.department,`${Math.round(p.confidence*100)}% confident, model version ${p.version}`,p.needs_review));
+    refresh();
+  }catch(e){$('result').textContent=e.message}
 };
-$("saveCorrection").onclick=async()=>{
- try{const d=await api("/api/correct",{text:latestText,corrected_label:$("correctLabel").value});$("toast").textContent=d.message;await refreshStats();}
- catch(e){$("toast").textContent=e.message;}
+$('train').onclick=async()=>{
+  $('train').disabled=true;$('msg').textContent='Training…';
+  try{const r=await api('/retrain',{});$('msg').textContent=`Version ${r.version} is live. Test accuracy ${Math.round(r.accuracy*100)}%, ${r.corrections} corrections used. Route your complaint again.`;await refresh()}
+  catch(e){$('msg').textContent=e.message}
+  $('train').disabled=false;
 };
-$("retrain").onclick=async()=>{
- $("retrain").disabled=true;$("trainToast").textContent="Training model and logging MLflow run…";
- try{const d=await api("/api/retrain");$("trainToast").textContent=`${d.message} ${d.training_examples} examples · holdout accuracy: ${d.metrics.holdout_accuracy??"not available"}`;await refreshStats();}
- catch(e){$("trainToast").textContent=e.message;}finally{$("retrain").disabled=false;}
-};
-refreshStats();
-</script>
-</body></html>
+refresh();
+</script></body></html>
