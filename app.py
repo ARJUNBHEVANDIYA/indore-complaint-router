@@ -1,4 +1,4 @@
-import sqlite3, threading
+import os, sqlite3, threading
 from pathlib import Path
 import mlflow, mlflow.sklearn
 from fastapi import FastAPI, HTTPException
@@ -9,6 +9,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 
 BASE = Path(__file__).parent
+# Vercel only allows writes to /tmp, and /tmp is temporary
+DATA = Path("/tmp") if os.environ.get("VERCEL") else BASE
 NAME, THRESHOLD = "indore-complaint-router", 0.55
 DEPTS = {
     "water": "IMC Water Supply",
@@ -25,13 +27,15 @@ SEED = {
 # Fixed test set, never used for training
 HOLDOUT = [("tap has been dry for two days", "water"), ("sewage mixed in drinking water", "water"), ("huge crater on the main road", "roads"), ("road surface completely damaged", "roads"), ("trash pile outside school", "garbage"), ("sweeper has not cleaned our lane", "garbage"), ("lights gone in the entire building", "power"), ("electric wire sparking on pole", "power")]
 
-mlflow.set_tracking_uri(f"sqlite:///{BASE / 'mlflow.db'}")
+mlflow.set_tracking_uri(f"sqlite:///{DATA / 'mlflow.db'}")
+if not mlflow.get_experiment_by_name(NAME):
+    mlflow.create_experiment(NAME, artifact_location=(DATA / "mlruns").as_uri())
 mlflow.set_experiment(NAME)
 lock = threading.Lock()
 model, version = None, 0
 
 def db(sql, args=()):
-    con = sqlite3.connect(BASE / "tickets.db")
+    con = sqlite3.connect(DATA / "tickets.db")
     con.row_factory = sqlite3.Row
     with con:
         cur = con.execute(sql, args)
