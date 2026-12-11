@@ -11,6 +11,7 @@ from sklearn.pipeline import Pipeline
 BASE = Path(__file__).parent
 # Vercel only allows writes to /tmp, and /tmp is temporary
 DATA = Path("/tmp") if os.environ.get("VERCEL") else BASE
+os.chdir(DATA)  # MLflow creates ./mlruns in the working directory
 NAME, THRESHOLD = "indore-complaint-router", 0.55
 DEPTS = {
     "water": "IMC Water Supply",
